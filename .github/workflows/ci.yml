@@ -9,16 +9,16 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # The official image: `latest` tracks the development series,
+    # `stable` the stable one.  It purges make after building swipl.
+    container: swipl:latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install SWI-Prolog
+      - name: Install make
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends software-properties-common
-          sudo apt-add-repository -y ppa:swi-prolog/devel
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends swi-prolog-nox
+          apt-get update
+          apt-get install -y --no-install-recommends make
 
       - name: Version
         run: swipl --version
