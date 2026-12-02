@@ -39,6 +39,12 @@ has_with_in_under_of(A, the_right_to_access_materials, the_trial, B, 'article_7_
 exception_to_applies_to_under_of('article_7_(_3_)', A, 'article_7_(_4_)', 'Directive_2012_(_13_)') :-
     is_in_danger_of(A, B),
     member(B, [life, fundamental_rights, public_interest]).
+% Added by hand: scasp/2 collects an undefined member/2 from
+% library(lists), whose definition (if-then-else and C helpers since
+% swipl-devel 815d55342) is not an s(CASP) program.
+member(X, [X|_]).
+member(X, [_|T]) :-
+    member(X, T).
 has_with_in_under_of(A, the_right_to_interpretation, B, C, article_10, 'Italian_law') :-
     is_in(A, criminal_subject, C),
     is_represented_by(A, B),

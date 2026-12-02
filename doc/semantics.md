@@ -508,6 +508,15 @@ twice:
   state that calling the dual with a structure containing unbound variables
   encounters illegal cases.  A declared domain fixes it in both, which is why
   `doc/design-next.md` §6a proposes declaring such domains.
+- **A library predicate is collected only if it is an s(CASP) program.**
+  Both follow a name the program calls but does not define into the
+  library that defines it and collect its clauses.  `lists:member/2` stopped
+  being such a program in swipl-devel `815d55342` (if-then-else and C
+  helpers), and both now refuse it with `permission_error(scasp, procedure,
+  system:(;)/2)`.  A program that uses `member/2` defines it itself, as
+  `test/le_programs/criminaljustice-scasp.pl` does.  Substituting pure
+  definitions for library predicates was tried and not kept.
+
 
 ## How this was established
 
